@@ -308,3 +308,57 @@ h2 { margin: 0 0 16px; font-size: 19px; font-weight: 600; display: flex; align-i
   .credit-lead { font-size: 12px; }
   .credit-name { font-size: 14px; }
 }
+
+/* ---------- แท็บสลับหน้า (เกลี่ยคะแนน / เวลาเรียน) ---------- */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.tabs a {
+  text-decoration: none; color: var(--ink); font-weight: 500; font-size: 15px;
+  background: var(--pill); border: 1px solid var(--glass-line); border-radius: 12px; padding: 7px 18px;
+  transition: background .15s, color .15s;
+}
+.tabs a:hover { background: var(--glass-2); }
+.tabs a.on { background: var(--pill-on); color: var(--pill-on-ink); border-color: var(--pill-on); }
+
+/* ---------- หน้าเวลาเรียน / มส. ---------- */
+.field-row { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.field-row .field { flex: 0 1 220px; }
+.rule { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 6px; }
+.rule-item {
+  background: var(--solid); border-radius: 16px; padding: 12px 16px;
+  box-shadow: 0 8px 20px rgba(30, 10, 80, .1);
+}
+.rule-item span { display: block; font-size: 14px; color: var(--muted); }
+.rule-item b { font-family: "Outfit", "IBM Plex Sans Thai", sans-serif; font-size: 28px; font-weight: 700; color: var(--accent); margin-right: 6px; }
+.rule-item em { font-style: normal; font-size: 14px; color: var(--muted); }
+.rule-item.okk b { color: var(--up); }
+.rule-item.warn b { color: #d0611a; }
+.rule-item.bad b { color: var(--bad); }
+.grid .w-status { min-width: 84px; }
+.grid .st-cell { padding: 0 10px; white-space: nowrap; }
+.st-ok.badge { background: var(--up-bg); color: var(--up); }
+.st-near.badge { background: var(--warn-bg); color: var(--warn); }
+.st-extra.badge { background: #f6d2c2; color: #a8430f; }
+.st-repeat.badge { background: var(--bad); color: #ffffff; }
+.result tr.row-extra td { background: rgba(240, 120, 60, .12); }
+.result tr.row-repeat td { background: var(--bad-bg); }
+.chip.chip-extra:not(.on) b { color: #a8430f; }
+.chip.chip-repeat:not(.on) b { color: var(--bad); }
+.grid .w-room { min-width: 64px; }
+.summary.rooms { margin-bottom: 10px; }
+.summary.rooms:empty { display: none; }
+.chip.room { font-weight: 500; }
+.chip .ms-n { color: var(--bad); font-size: 13px; }
+.chip.on .ms-n { color: #ffb3bd; }
+
+/* ข้อความเน้น: วางจาก Excel */
+.hl-tip {
+  display: inline-block; margin: 2px 2px; padding: 2px 10px;
+  background: #fff3b0; color: #5a3d00; font-weight: 600;
+  border: 1px solid #f0cf4a; border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(240, 190, 40, .25);
+}
+.hl-tip kbd {
+  font: 600 12px/1 "Outfit", sans-serif; color: #22174a;
+  background: #ffffff; border: 1px solid #cfc6e8; border-bottom-width: 2px;
+  border-radius: 5px; padding: 2px 6px; margin: 0 1px;
+}

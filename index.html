@@ -33,6 +33,10 @@
         </div>
       </aside>
     </div>
+    <nav class="wrap tabs" aria-label="เมนูโปรแกรม">
+      <a href="index.html" class="on" aria-current="page">เกลี่ยคะแนน</a>
+      <a href="attendance.html">เวลาเรียน / มส.</a>
+    </nav>
   </header>
 
   <main class="wrap">
@@ -49,7 +53,7 @@
     <!-- 2. กรอกคะแนน -->
     <section class="card">
       <h2><span class="step">2</span> กรอกคะแนนดิบ</h2>
-      <p class="hint">พิมพ์ในตารางได้เลย หรือคัดลอกหลายแถวจาก Excel มาวางที่ช่องแรก (Ctrl+V) · กด Enter เพื่อลงแถวถัดไป</p>
+      <p class="hint">พิมพ์ในตารางได้เลย หรือ<span class="hl-tip">📋 คัดลอกหลายแถวจาก Excel มาวางที่ช่องแรก <kbd>Ctrl</kbd>+<kbd>V</kbd></span> · กด Enter เพื่อลงแถวถัดไป</p>
       <div class="toolbar">
         <label class="btn small" for="importFile">นำเข้าไฟล์ฟอร์ม (.xlsx)
           <input id="importFile" type="file" accept=".xlsx" hidden>

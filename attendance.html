@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>เวลาเรียน / มส. — SGS</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+  <header class="top">
+    <div class="wrap brand">
+      <img class="logo" src="LOGO%20SWP.png" alt="ตราโรงเรียน" onerror="this.remove()">
+      <div class="head-main">
+      <h1>เวลาเรียน / มส.</h1>
+      <p class="sub">กรอกจำนวนคาบที่นักเรียนขาดเรียน → โปรแกรมคำนวณเปอร์เซ็นต์ บอกว่าใครติด มส. (ไม่มีสิทธิ์สอบ) และต้องเรียนเพิ่มหรือเรียนซ้ำ · ประมวลผลในเครื่องของคุณ ไม่มีการส่งข้อมูลออก</p>
+      </div>
+      <aside class="credit">
+        <img class="credit-photo" src="%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87.png" alt="ครูธรรมนูญ สอนสูงเนิน" onerror="this.remove()">
+        <div>
+          <div class="credit-lead">ด้วยความระลึกถึง</div>
+          <div class="credit-name">จากครูธรรมนูญ สอนสูงเนิน</div>
+          <div class="credit-tag">ลดเวลาเกลี่ย เพิ่มเวลากรอก</div>
+        </div>
+      </aside>
+    </div>
+    <nav class="wrap tabs" aria-label="เมนูโปรแกรม">
+      <a href="index.html">เกลี่ยคะแนน</a>
+      <a href="attendance.html" class="on" aria-current="page">เวลาเรียน / มส.</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <!-- 1. ข้อมูลวิชา + เวลาเรียนเต็ม -->
+    <section class="card">
+      <h2><span class="step">1</span> ข้อมูลรายวิชา</h2>
+      <label class="field">ชื่อวิชา
+        <input id="subject" type="text" placeholder="เช่น ค21101 คณิตศาสตร์พื้นฐาน 1 ม.1/1">
+      </label>
+      <div class="field-row">
+        <label class="field">คาบต่อสัปดาห์
+          <input id="perWeek" type="text" inputmode="decimal" placeholder="เช่น 3">
+        </label>
+        <label class="field">จำนวนสัปดาห์
+          <input id="weeks" type="text" inputmode="decimal" placeholder="20">
+        </label>
+        <label class="field">คาบเรียนทั้งภาค
+          <input id="totalPeriods" type="text" inputmode="decimal" placeholder="เช่น 60">
+        </label>
+      </div>
+      <p class="hint">กรอกคาบต่อสัปดาห์ × จำนวนสัปดาห์ แล้วโปรแกรมคิดคาบทั้งภาคให้ หรือกรอกคาบทั้งภาคเองได้ · เทียบหน่วยกิต: 0.5 นก. = 1 คาบ/สัปดาห์, 1 นก. = 2 คาบ, 1.5 นก. = 3 คาบ (ภาคละ 20 สัปดาห์)</p>
+      <div class="rule" id="rule"></div>
+    </section>
+
+    <!-- 2. กรอกชั่วโมงที่ขาด -->
+    <section class="card">
+      <h2><span class="step">2</span> กรอกจำนวนคาบที่ขาดเรียน</h2>
+      <p class="hint">กรอก<b>เฉพาะนักเรียนที่ขาดเรียน</b> คละห้องในตารางเดียวกันได้ ใส่ห้องไว้ช่องแรก (เช่น 1/1, 1/2) · พิมพ์เองหรือ<span class="hl-tip">📋 คัดลอกหลายแถวจาก Excel มาวางที่ช่องแรก <kbd>Ctrl</kbd>+<kbd>V</kbd></span> · กด Enter เพื่อลงแถวถัดไป</p>
+      <div class="toolbar">
+        <span class="spacer"></span>
+        <button id="clearAll" class="btn small ghost">ล้างข้อมูลทั้งหมด</button>
+      </div>
+      <div class="table-wrap">
+        <table class="grid" id="grid"></table>
+      </div>
+      <div class="toolbar">
+        <button id="addRows" class="btn small">+ เพิ่ม 5 แถว</button>
+        <span id="gridInfo" class="muted"></span>
+      </div>
+    </section>
+
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+    <!-- 3. สรุป -->
+    <section class="card" id="resultCard">
+      <h2><span class="step">3</span> สรุปผล</h2>
+      <div class="summary rooms" id="rooms"></div>
+      <div class="summary" id="summary"></div>
+      <div class="actions">
+        <button id="download" class="btn primary">ดาวน์โหลดไฟล์ Excel</button>
+        <button id="copy" class="btn">คัดลอกรายชื่อ มส.</button>
+        <span id="copyMsg" class="muted"></span>
+      </div>
+      <div class="table-wrap">
+        <table class="result" id="resultTable"></table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap muted foot">
+    เกณฑ์: ขาดเรียนไม่เกินร้อยละ 20 ของคาบเรียนทั้งภาค = มีสิทธิ์สอบ · ขาดเกินร้อยละ 20 แต่ไม่เกินร้อยละ 40 = มส. ต้องเรียนเพิ่ม · ขาดเกินร้อยละ 40 = มส. พิจารณาเรียนซ้ำ · "ใกล้ มส." = ขาดไปแล้วตั้งแต่ 3 ใน 4 ของคาบที่ขาดได้ · ข้อมูลที่กรอกถูกบันทึกไว้ในเบราว์เซอร์นี้ชั่วคราว
+    <div class="ai-note">
+      <span class="ai-badge">✨ โปรแกรมนี้ทำด้วย AI 100 ล้าน%</span>
+      <span>ถ้าโปรแกรมมีปัญหา ผมก็ไม่รู้เหมือนกัน 😅</span>
+    </div>
+  </footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+  <script src="attendance.js"></script>
+</body>
+</html>
