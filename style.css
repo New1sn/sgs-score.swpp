@@ -389,11 +389,9 @@ h2 { margin: 0 0 16px; font-size: 19px; font-weight: 600; display: flex; align-i
 .manual ul, .manual ol { padding-left: 22px; margin: 6px 0 12px; }
 .manual li { margin: 4px 0; }
 .manual kbd { font: 600 12px/1 inherit; padding: 3px 6px; border-radius: 6px; background: #fff; border: 1px solid #d9d4ea; box-shadow: 0 1px 0 #d9d4ea; }
-.manual .toc { columns: 2; column-gap: 24px; }
-.manual .toc a { color: inherit; font-weight: 500; }
 .manual .note { background: rgba(255,255,255,.6); border-radius: 12px; padding: 10px 14px; }
 .mini { border-collapse: collapse; margin: 10px 0 14px; width: 100%; font-size: 14px; background: rgba(255,255,255,.65); border-radius: 12px; overflow: hidden; }
 .mini th, .mini td { padding: 8px 10px; text-align: left; border-bottom: 1px solid rgba(0,0,0,.06); vertical-align: top; }
 .mini th { background: rgba(255,255,255,.85); font-weight: 600; }
-@media (max-width: 560px) { .manual .toc { columns: 1; } .mini { font-size: 12.5px; } }
 .mini .badge { white-space: nowrap; }
+@media (max-width: 560px) { .mini { font-size: 12.5px; } }
