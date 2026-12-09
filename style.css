@@ -362,3 +362,23 @@ h2 { margin: 0 0 16px; font-size: 19px; font-weight: 600; display: flex; align-i
   background: #ffffff; border: 1px solid #cfc6e8; border-bottom-width: 2px;
   border-radius: 5px; padding: 2px 6px; margin: 0 1px;
 }
+
+/* แมวเคลื่อนไหว นั่งบนขอบขวาบนของการ์ด "ข้อมูลรายวิชา" */
+.card.has-mascot { position: relative; }
+.mascot {
+  position: absolute; right: 14px; top: -118px;   /* เท้าแมวอยู่ราว 80% ของความสูงภาพ → วางเท้าบนขอบการ์ด */
+  width: 170px; height: 170px; z-index: 2; pointer-events: none;
+}
+@media (max-width: 560px) {
+  .mascot { width: 100px; height: 100px; top: -69px; right: 6px; }
+}
+
+/* แมวเต้นข้างปุ่ม "เกลี่ยคะแนน" */
+.run-row { display: flex; align-items: center; gap: 6px; margin-top: 12px; }
+.run-row .btn.big { margin-top: 0; }
+.dance-cat { width: 90px; height: 90px; flex: none; pointer-events: none; }
+@media (max-width: 560px) { .dance-cat { width: 70px; height: 70px; } }
+
+/* มาริโอ้วิ่งต่อท้ายประโยคสุดท้ายของฟุตเตอร์ */
+.ai-last { display: inline-flex; align-items: center; gap: 4px; }
+.mario { width: 120px; height: 120px; margin: -44px -36px -44px -30px; flex: none; pointer-events: none; }

@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261209f">
 </head>
 <body>
   <div class="shell">
@@ -29,7 +29,7 @@
         <div>
           <div class="credit-lead">ด้วยความระลึกถึง</div>
           <div class="credit-name">จากครูธรรมนูญ สอนสูงเนิน</div>
-          <div class="credit-tag">ลดเวลาเกลี่ย เพิ่มเวลากรอก</div>
+          <div class="credit-tag">ลดเวลาเกลี่ย เพิ่มเวลากรอก อิอิอิ</div>
         </div>
       </aside>
     </div>
@@ -41,7 +41,9 @@
 
   <main class="wrap">
     <!-- 1. ข้อมูลวิชา + รูปแบบคะแนน -->
-    <section class="card">
+    <section class="card has-mascot">
+      <!-- แมวเคลื่อนไหว (Lottie): ไฟล์ lottie/Loader cat.lottie — โหลดไม่ได้ = ไม่แสดง -->
+      <dotlottie-wc class="mascot" src="lottie/Loader%20cat.lottie" autoplay loop aria-hidden="true"></dotlottie-wc>
       <h2><span class="step">1</span> ข้อมูลรายวิชา</h2>
       <label class="field">ชื่อวิชา
         <input id="subject" type="text" placeholder="เช่น ค21101 คณิตศาสตร์พื้นฐาน 1 ม.1/1">
@@ -69,7 +71,11 @@
         <button id="addRows" class="btn small">+ เพิ่ม 5 แถว</button>
         <span id="gridInfo" class="muted"></span>
       </div>
-      <button id="run" class="btn primary big">เกลี่ยคะแนน</button>
+      <div class="run-row">
+        <button id="run" class="btn primary big">เกลี่ยคะแนน</button>
+        <!-- แมวเต้น (Lottie): ไฟล์ lottie/Dance cat.lottie -->
+        <dotlottie-wc class="dance-cat" src="lottie/Dance%20cat.lottie" autoplay loop aria-hidden="true"></dotlottie-wc>
+      </div>
     </section>
 
     <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
@@ -93,12 +99,13 @@
     แถวที่คะแนนรวมไม่ถึงขั้นต่ำรวมจะใส่คะแนนดิบโดยไม่เกลี่ย · แถวที่คะแนนเกินคะแนนเต็มจะเว้นว่างช่องคะแนนหลังเกลี่ย · ข้อมูลที่กรอกถูกบันทึกไว้ในเบราว์เซอร์นี้ชั่วคราว
     <div class="ai-note">
       <span class="ai-badge">✨ โปรแกรมนี้ทำด้วย AI 100 ล้าน%</span>
-      <span>ถ้าโปรแกรมมีปัญหา ผมก็ไม่รู้เหมือนกัน 😅</span>
+      <span class="ai-last">ถ้าโปรแกรมมีปัญหา ผมก็ไม่รู้เหมือนกัน<dotlottie-wc class="mario" src="lottie/Loading%2052%20_%20Mario.lottie" autoplay loop aria-hidden="true"></dotlottie-wc></span>
     </div>
   </footer>
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+  <script type="module" src="https://unpkg.com/@lottiefiles/dotlottie-wc@latest/dist/dotlottie-wc.js"></script>
   <script src="templates.js"></script>
   <script src="adjust.js"></script>
   <script src="app.js"></script>
