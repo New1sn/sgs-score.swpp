@@ -395,7 +395,5 @@ h2 { margin: 0 0 16px; font-size: 19px; font-weight: 600; display: flex; align-i
 .mini { border-collapse: collapse; margin: 10px 0 14px; width: 100%; font-size: 14px; background: rgba(255,255,255,.65); border-radius: 12px; overflow: hidden; }
 .mini th, .mini td { padding: 8px 10px; text-align: left; border-bottom: 1px solid rgba(0,0,0,.06); vertical-align: top; }
 .mini th { background: rgba(255,255,255,.85); font-weight: 600; }
-.faq dt { font-weight: 600; margin-top: 14px; }
-.faq dd { margin: 4px 0 0; color: var(--muted); }
 @media (max-width: 560px) { .manual .toc { columns: 1; } .mini { font-size: 12.5px; } }
 .mini .badge { white-space: nowrap; }
